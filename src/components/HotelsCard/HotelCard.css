@@ -22,6 +22,9 @@
   height: 180px;
   background-size: cover;
   background-position: center;
+  object-fit: contain;
+  object-fit: cover;
+  margin-bottom: 10px;
   position: relative; /* For positioning the overlay */
 }
 
@@ -50,19 +53,19 @@
 .hotel-card h3 {
   margin: 0;
   font-size: 1.5em;
-  color: #007bff;
+  color:rgb(196, 158, 35);
   transition: color 0.3s ease;
 }
 
 .hotel-card:hover h3 {
-  color: #0056b3;
+  color:rgb(50, 192, 15);
 }
 
 .hotel-card p {
   margin: 10px 0 0;
-  font-size: 1em;
+  font-size: 2em;
   line-height: 1.5;
-  color: #555;
+  color:bla;
 }
 
 .hotel-card button {

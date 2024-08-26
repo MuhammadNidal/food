@@ -1,5 +1,6 @@
 .hotel-detail {
     padding: 20px;
+    /* margin-top: 40px; */
   }
   
   .category-buttons {
@@ -7,6 +8,26 @@
     flex-direction: row;
     justify-content: space-around;
     margin: 20px 0;
+  }
+  .hotel-logo {
+    display: block;
+    margin: 0 auto; /* Centers the logo horizontally */
+    max-width: 150px; /* Set maximum width for the logo */
+    height: auto; /* Maintain aspect ratio */
+    margin-bottom: 10px; /* Space below the logo */
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .hotel-logo {
+      max-width: 120px; /* Adjust size for tablets */
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .hotel-logo {
+      max-width: 100px; /* Adjust size for mobile screens */
+    }
   }
   
   .category-buttons button {

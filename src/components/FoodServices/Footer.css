@@ -4,11 +4,12 @@ body {
 }
 
 .footer {
-  background-color:green; /* Dark background for contrast */
+  background-color:rgb(32, 155, 32); /* Dark background for contrast */
   color: white;
   padding: 2rem 1rem; /* Added more padding for better spacing */
   text-align: center;
   width: 100%;
+  /* margin-top: 500px; */
   box-sizing: border-box;
   position: relative;
   bottom: 0;

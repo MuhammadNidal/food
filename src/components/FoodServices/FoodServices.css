@@ -1,18 +1,14 @@
-/* General Styles */
-body {
-  margin: 0;
-  padding: 0;
-}
-
 .food-service {
-  padding: 0 2rem 2rem; /* Removed top padding */
+  padding: 0 2rem 2rem;
   background-color: #f9f9f9;
-  margin-top: 0; /* Ensure it's aligned with the top */
+  margin-left: 20px;
+  /* margin-top: 90px; */
+  margin-top: 4px;
 }
 
 .food-service h2 {
   font-size: 3rem;
-  color: #004d99;
+  color: rgb(235, 193, 57);
   text-align: center;
   margin-bottom: 2rem;
 }
@@ -20,28 +16,34 @@ body {
 .hotel-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  gap: 1rem; /* Reduced gap between cards */
   justify-items: center;
+  margin-top: 10px;
+  margin-bottom: 0;
 }
 
 .hotel-card {
   background-color: white;
-  border: 1px solid #ddd;
+  border: 1px solid rgb(108, 161, 27);
   border-radius: 8px;
   overflow: hidden;
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  height: 70%;
   max-width: 100%;
 }
 
 .hotel-card-image {
-  background-size: cover;
+  /* background-size: cover; */
+
   background-position: center;
-  height: 180px;
+  height: 
+  340px;
+  width: 340px;
   width: 100%;
+  object-fit: contain;
 }
 
 .hotel-card-content {
@@ -56,7 +58,7 @@ body {
 .hotel-card h3 {
   font-size: 2.25rem;
   margin: 0.5rem 0;
-  color: #004d99;
+  color: green;
 }
 
 .hotel-card p {
@@ -65,11 +67,11 @@ body {
   color: #333;
   line-height: 1.4;
   text-align: center;
-  font-size: 15px;
+  font-size: 18px;
 }
 
 .hotel-card button {
-  background-color: #004d99;
+  background-color: green;
   color: white;
   border: none;
   border-radius: 4px;
@@ -80,7 +82,7 @@ body {
 }
 
 .hotel-card button:hover {
-  background-color: #66b2ff;
+  background-color: #52a73a;
 }
 
 /* Image Slider Styles */
@@ -90,11 +92,10 @@ body {
   border-radius: 8px;
   overflow: hidden;
   width: 100%;
-  max-width: 1200px;
-  height: auto;
-  max-height: 400px;
+  max-width: 1800px;
+  height: 450px; /* Increased height */
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-  margin-top: 0; /* Ensure it starts at the top */
+  margin-top: 0;
 }
 
 .slider-wrapper {
@@ -103,6 +104,7 @@ body {
 }
 
 .slide {
+  position: relative; /* Ensure that the pseudo-element is positioned relative to the slide */
   min-width: 100%;
   transition: opacity 0.5s ease;
   opacity: 0;
@@ -117,20 +119,33 @@ body {
   display: flex;
 }
 
+.slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7)); /* Gradient overlay */
+  z-index: 1; /* Ensure the overlay is above the image but below the text */
+}
+
 .slide img {
   width: 100%;
   height: auto;
-  max-height: 400px;
+  max-height: 670px; /* Match the slider height */
   object-fit: cover;
 }
 
 .slide-content {
   position: absolute;
-  bottom: 20px;
+  bottom: 300px;
   left: 50%;
+  font-size: 24px;
   transform: translateX(-50%);
-  color: white;
+  color: white; /* Changed to white for better contrast against the gradient */
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+  z-index: 2; /* Ensure the text is above the gradient overlay */
 }
 
 .prev,
@@ -141,7 +156,7 @@ body {
   width: auto;
   margin-top: -22px;
   padding: 16px;
-  color: white;
+  color: white; /* Changed to white for better visibility */
   font-weight: bold;
   font-size: 18px;
   transition: 0.6s ease;
@@ -175,8 +190,12 @@ body {
     padding: 1rem;
   }
 
-  .image-slider {
-    max-height: 300px;
+  .slider {
+    height: 350px; /* Reduce height for smaller screens */
+  }
+
+  .slide img {
+    max-height: 350px;
   }
 }
 
@@ -187,19 +206,19 @@ body {
   }
 
   .hotel-card h3 {
-    font-size: 1rem;
+    font-size: 1.75rem;
   }
 
   .hotel-card p {
     font-size: 0.875rem;
   }
 
-  .slider-wrapper {
-    flex-direction: column;
+  .slider {
+    height: 300px; /* Further reduce height for smaller screens */
   }
 
   .slide img {
-    max-height: 250px;
+    max-height: 300px;
   }
 }
 
@@ -210,14 +229,18 @@ body {
   }
 
   .hotel-card h3 {
-    font-size: 0.875rem;
+    font-size: 1.25rem;
   }
 
   .hotel-card p {
     font-size: 0.75rem;
   }
 
+  .slider {
+    height: 150px; /* Reduce height for very small screens */
+  }
+
   .slide img {
-    max-height: 200px;
+    max-height: 150px;
   }
 }

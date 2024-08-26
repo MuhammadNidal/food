@@ -21,6 +21,7 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
       <div className="footer-bottom">
         <p>&copy; {new Date().getFullYear()} Tech Track. All rights reserved.</p>
       </div>
